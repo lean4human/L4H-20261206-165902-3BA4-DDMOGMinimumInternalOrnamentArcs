@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list is allowed. It has zero weight at every vertex and hence zero occupied sites.",
+      "clause": "simple-orientations",
+      "conclusion": "The length counts each internal arc once. Every orientation on the given labeled set admits such a list.",
+      "definitions": "`Arc k := Fin k × Fin k` gives an ordered pair (tail, head) on exactly k vertices. The list conditions give an orientation of a simple graph.",
+      "dependencies": "`Fin`, products, `List.Nodup` and list membership implement the orientation conditions.",
+      "hypotheses": "All finite simple orientations are allowed, including disconnected graphs and graphs with isolates.",
+      "nonvacuity": "The directed cycle on the consecutive labels 3,4,5,6 is an admissible simple orientation.",
+      "quantifiers": "The whole list has no duplicates and every listed arc has distinct endpoints and no reverse arc.",
+      "scope_and_credit": "The opening of §1.1 says “Every graph in this work will be finite and simple (no loops and no multiple edges between adjacent vertices).” The paragraph immediately before Question 1.11 says “As suggested in [2], if this restriction is removed, then another question of minimality arises.” The removed restriction is a disjoint union of copies of a single directed cycle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k>0 the endpoints are n+1 and n+k, disjoint from the base interval.",
+      "clause": "consecutive-labels",
+      "conclusion": "Arbitrary orientations on these indexed vertices represent every label transport. No choice of ordering of the original vertices is imposed.",
+      "definitions": "Transport an arbitrary source ornament and its arcs along its labeling into this indexed set.",
+      "dependencies": "`Fin.val` and coercions into `Int` give the consecutive high interval.",
+      "hypotheses": "The base already uses the full low interval 1 through n, and the ornament uses the next k labels.",
+      "nonvacuity": "For n=2 and k=4 the ornament labels are 3,4,5,6.",
+      "quantifiers": "Every v : Fin k is indexed from 0 through k−1. For every base order n the displayed mapping is a bijection.",
+      "scope_and_credit": "Definition 1.5 says “if and only if there exists a bijective labeling” for h into the high interval. Its equation (1) retains f₀ on the base.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex with no incident internal arc has weight zero. Negative weights are retained as integers.",
+      "clause": "internal-weight",
+      "conclusion": "The fold from zero is the signed internal weight prior to adding cross arcs.",
+      "definitions": "An arc ending at v adds its tail label, and an arc starting at v subtracts its head label.",
+      "dependencies": "Integer addition, subtraction and equality on `Fin k` implement Definition 1.1.",
+      "hypotheses": "The finite oriented graph has at most one arc on each unordered pair.",
+      "nonvacuity": "In the increasing four-cycle with labels 3,4,5,6 the weights are 2,−2,−2,2.",
+      "quantifiers": "The fold visits all internal arcs (u,w) for each ornament vertex v.",
+      "scope_and_credit": "Definition 1.1 says the two neighborhoods “respectively denote the incoming and outgoing neighborhoods”. Its displayed formula subtracts the outgoing label sum from the incoming label sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter excludes zero. The range allows equality i=n.",
+      "clause": "cross-arcs",
+      "conclusion": "The one forced cross arc at a nonzero vertex cancels its signed weight. Each such arc connects the two disjoint label intervals.",
+      "definitions": "For weight +i the high vertex points to low label i, and for weight −i it receives an arc from low label i.",
+      "dependencies": "`Int.natAbs`, duplicate removal and filtering list every occupied magnitude once.",
+      "hypotheses": "The weighted sum is unshifted and the base is consecutively labeled by positive integers.",
+      "nonvacuity": "The four-cycle has magnitude 2, which exceeds n=1 and is allowed at n=2.",
+      "quantifiers": "Every high vertex supplies one magnitude. For every occupied magnitude i the check `i <= n` guarantees a low vertex of label i.",
+      "scope_and_credit": "Definition 1.4 gives Eⁱ={vᵢu : wtₕ(u)=−i−shift} and E⁻ⁱ={uvᵢ : wtₕ(u)=i+shift}. Definition 1.5 requires a DDM labeling of the unshifted weighted sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weight-zero high vertices occupy no site. An occupied positive magnitude with only one sign cannot balance because all high labels are positive.",
+      "clause": "balance-and-sites",
+      "conclusion": "Equal cross sums ensure zero weight at the occupied base vertices. Distinct nonzero magnitudes correspond bijectively to the occupied vertices.",
+      "definitions": "`sumAt` folds over the entire high label and weight list, adding each label whose signed weight matches its argument. The sums at +i and −i are respectively incoming and outgoing at base label i.",
+      "dependencies": "Multiplying each weight by its label and summing cancels each arc's product, so constant weight with positive labels is zero. Section 1.1 states the same fact.",
+      "hypotheses": "The base already has zero original weight at every vertex. Its labels and original arcs are retained.",
+      "nonvacuity": "At base label 2 in the example the sums 3+6 and 4+5 are both 9.",
+      "quantifiers": "The `all` tests every occupied low label. The empty incoming and outgoing sums automatically agree at every other low label.",
+      "scope_and_credit": "Definition 1.5 requires that the combined labeling “is a DDM labeling” and says “exactly” s base vertices are adjacent to the ornament.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n=0 then positive s fails, since no positive magnitude is at most zero. Edgeless bases and isolated ornament vertices are permitted.",
+      "clause": "unrestricted-feasibility",
+      "conclusion": "A source witness transports into the list. Conversely, at witness order n choose the edgeless DDM base and add the forced cross arcs, whose balances have been checked.",
+      "definitions": "The condition `isAttachment s n arcs = true ∧ arcs.length = m` tests the ordinary weighted join and the internal arc count.",
+      "dependencies": "Section 1.1 explicitly says “Every graph without any edges is trivially DDMO with magic constant 0.”",
+      "hypotheses": "Definition 1.5 takes a DDM base. Question 1.11 fixes the site count and ornament order, leaving the base unspecified.",
+      "nonvacuity": "The edgeless base on 1,2 together with the increasing high four-cycle realizes s=1, k=4, m=4.",
+      "quantifiers": "For each s,k and candidate m there exists a base order n and a simple oriented list. The existential on n has no upper bound.",
+      "scope_and_credit": "Question 1.11 asks what an ornament of given s,k “can have”. Definition 1.5 places neither a fixed order nor a nontriviality hypothesis on the DDM base.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict bound 2T+1 includes all possible crossings, and `List.range (C+1)` includes C and 0. An unsuccessful leaf contributes no count.",
+      "clause": "finite-enumeration",
+      "conclusion": "For n≥C=2T+1 the signs and vanishing of wᵥ, wᵥ±n and wᵥ±wᵤ stabilize because their constant terms have magnitude ≤2T and nonzero integer slopes have magnitude ≥1. This preserves admissible ranges, nonzero magnitude classes and each sign within them. The difference of label sums for each fixed signed class is affine with constant term of magnitude ≤T, so its vanishing is also stable. Replacing n>C with C preserves s and the number of arcs.",
+      "definitions": "`unorderedPairs` enumerates each u<v once. `searchOrientations` branches into absent, u→v and v→u. `orders.any` checks each order at a leaf, and `filterMap id` and `min?` keep the least successful count.",
+      "dependencies": "The enumeration argument uses the integer-affine comparison and the three orientations of each pair, including the absence of an arc.",
+      "hypotheses": "For a fixed simple orientation each weight is wᵥ=dᵥn+cᵥ. Each offset from 1 through k occurs at most once in cᵥ, so |cᵥ|≤T=1+…+k.",
+      "nonvacuity": "For the four-cycle, admissibility changes from n=1 to n=2 and holds at C and C+1.",
+      "quantifiers": "For all orientations and all n above C=k(k+1)+1, the same orientation has the same site admissibility at C. For n≤C keep n.",
+      "scope_and_credit": "The finite enumeration and cutoff are the portal's proposed way of answering the original unrestricted optimization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "s=0 and k=0 lie outside the source. k=1 and s>k are covered infeasible cases. Every positive-site witness has a nonempty internal arc list.",
+      "clause": "full-minimum",
+      "conclusion": "Both implications characterize `none` and `some m`. Attainment and a global lower bound are jointly required for the latter.",
+      "definitions": "`minimumInternalArcs` is a concrete `Option Nat` computation, with `none` for infeasibility and `some m` for an attained optimum.",
+      "dependencies": "`Mathlib` supplies the finite and arithmetic primitives. The correctness target requires the full enumeration argument from the preceding clause.",
+      "hypotheses": "The positive inputs are the source inputs. Feasibility ranges over all finite simple orientations and all base orders.",
+      "nonvacuity": "The increasing cycle realizes s=1,k=4. The finite computation can be checked separately at (1,4), (1,3) and (5,4).",
+      "quantifiers": "Every positive natural s,k and every candidate minimum m are quantified. The lower bound compares m with every feasible competitor a.",
+      "scope_and_credit": "Question 1.11 asks “Given positive integers s and k, what is the fewest number of arcs an s-node ornament with k vertices can have?” Its ornament is the graph H in Definition 1.5. The antecedent is arXiv:2606.16001v1 §4, which asks “What is the sparsest s-node ornament with a total of k vertices?”",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce6b81a1fbc79d48e27ecd30550d02320d37ec51cb78a16fecbd44325ebec32c",
+  "repository": "lean4human/L4H-20261206-165902-3BA4-DDMOGMinimumInternalOrnamentArcs",
+  "reviewer_operation": "site-review-Ui0o2Gwy3K5b4QPMSh_NRm6EZLC3xDFGFIRItSnZ7io",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact Question 1.11 and its preceding paragraph require the ordinary Definition 1.5 model with no cycle restriction. Section 1.1 and Definitions 1.1, 1.2 and 1.4 fix the orientation, weights and cross arcs. Relabeling by the consecutive high interval and using an edgeless base of the witness order preserve feasibility, since the original base contributions all vanish. For n≥k(k+1)+1 the signs, the class partition, the class sign groups and every balance equality are stable for each fixed orientation. The three-way pair traversal and finite order range preserve all feasible arc counts, so their least successful count is attained and globally minimal, and an empty successful set characterizes infeasibility. The earlier arXiv §4 question is the cited antecedent. This proposition covers the entire ordinary attachment problem. The original paper's section 4 studies a generalized attachment, and the fixed scaled-site theorem only gives attainment in its parameter range.",
+  "source_digest": "7f6ea0f7cc14d79195f5f4dfc4bb3f3d59a5b362011f1855b2c218e0ab7a876c",
+  "target_id": "proposition"
+}

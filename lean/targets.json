@@ -24,6 +24,30 @@
           "value": "完整答案应针对原论文的带权和，给出每组附接点数与饰图阶数的最少内部弧数，或说明该组参数无解。 有限算法的正确性同时涵盖返回值的可达性、对所有可行饰图的下界，以及无可行饰图时的判定。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero weight gives no occupied site. A positive magnitude equal to n is allowed. n=0 is infeasible for positive s. s>k is infeasible because each high vertex sees at most one base site. The search includes the cutoff itself.",
+        "correspondence": {
+          "conclusion": "A returned m is attained and is a lower bound on every feasible arc count. An infeasible pair yields `none`. Both characterizations are equivalences.",
+          "correspondence": "Transport by labels identifies the source ornaments with the permitted lists. Beyond k(k+1) the integer-affine signs, magnitude comparisons and balance equations stabilize. Exhausting the orientations and the inclusive finite order range therefore preserves the unrestricted answer.",
+          "definitions": "Section 1.1 and Definitions 1.1, 1.2, 1.4 and 1.5 supply simplicity, consecutive labels, incoming-minus-outgoing weight and the unshifted weighted join. The code records the forced cross arcs by the internal weights that determine them.",
+          "hypotheses": "Both s and k are positive. The base is finite and DDM with no size restriction, and the ornament is any simple orientation on the high interval. At any witness order the edgeless DDM base suffices.",
+          "reviewer": "site-review-Ui0o2Gwy3K5b4QPMSh_NRm6EZLC3xDFGFIRItSnZ7io",
+          "scope": "Ordinary weighted attachment in Definitions 1.4–1.5 and all positive s,k. Definition 4.1 and Proposition 4.2 instead allow arbitrary cross arcs. The scaled-site result cited concerns unshifted attachments with restricted attainment.",
+          "source_statement": "arXiv:2611.10196v1 Question 1.11 (#S1.Thmtheorem11): “Given positive integers s and k, what is the fewest number of arcs an s-node ornament with k vertices can have?” The preceding paragraph (#S1.SS2.p3) removes the cycle-copy restriction. The review anchors are literal phrases from the frozen manuscript, with the corresponding arXiv evidence in the audit."
+        },
+        "dependencies": "The frozen file imports Mathlib. The source correspondence uses the forced cross-arc balances and a finite search over affine-stable cases. The cited TrureTuring results furnish model and partial-result context.",
+        "domains": "The two finite intervals 1 through n and n+1 through n+k supply distinct positive labels. The endpoint pairs belong to `Fin k × Fin k`, weights and sums are integers and site and arc counts are natural numbers.",
+        "evidence": {
+          "audit_sha256": "a18b78aa92c44a38b825438d9738e68255355651691432dea985be1d7e7d420b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ce6b81a1fbc79d48e27ecd30550d02320d37ec51cb78a16fecbd44325ebec32c"
+        },
+        "nonvacuity": "On the edgeless base of order 2 the high directed cycle 3→4→5→6→3 produces weights 2,−2,−2,2 and one site at label 2. The signed sums are both 9. For one high vertex there are no internal arcs and therefore no positive sites.",
+        "preparer": "site-publication-69b21fe721344f1360f5269dd788f7c9a1bf93c6",
+        "reviewer": "site-review-Ui0o2Gwy3K5b4QPMSh_NRm6EZLC3xDFGFIRItSnZ7io",
+        "source_sha256": "7f6ea0f7cc14d79195f5f4dfc4bb3f3d59a5b362011f1855b2c218e0ab7a876c",
+        "target_digest": "4375c55787e8ec53dfd4e12018ac61ee067b8d9a3edf523060c195291f25dc00"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "69b21fe721344f1360f5269dd788f7c9a1bf93c6",
         "sha256": "7f6ea0f7cc14d79195f5f4dfc4bb3f3d59a5b362011f1855b2c218e0ab7a876c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4375c55787e8ec53dfd4e12018ac61ee067b8d9a3edf523060c195291f25dc00"
     }
   }
