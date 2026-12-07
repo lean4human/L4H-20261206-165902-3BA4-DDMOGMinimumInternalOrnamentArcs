@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The ornament is a finite simple oriented graph with $k$ vertices, bijectively labeled $n+1,\\ldots,n+k$.",
+      "id": "simple-orientations",
+      "lean_fragment": "arcs.Nodup ∧\n    (∀ a ∈ arcs, a.1 ≠ a.2 ∧ (a.2, a.1) ∉ arcs)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "bijectively labeled $n+1,\\ldots,n+k$.",
+      "id": "consecutive-labels",
+      "lean_fragment": "(n : Int) + (v.val : Int) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At an ornament vertex, weight is the incoming label sum minus the outgoing label sum.",
+      "id": "internal-weight",
+      "lean_fragment": "total + (if w == v then label n u else 0) - (if u == v then label n w else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonzero weight $w$ must satisfy $|w|\\le n$ and forces one arc to the base vertex with label $|w|$, directed out of the ornament when $w>0$ and into it when $w<0$. Zero weight gives no cross arc.",
+      "id": "cross-arcs",
+      "lean_fragment": "let magnitudes := (vertices.map fun (_, w) => w.natAbs).eraseDups.filter (· != 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each attachment node the incoming and outgoing ornament label sums must agree. There are exactly $s$ such base vertices, and only arcs internal to the ornament are counted.",
+      "id": "balance-and-sites",
+      "lean_fragment": "magnitudes.length == s && magnitudes.all (fun i =>\n    i <= n && sumAt (i : Int) == sumAt (-(i : Int)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The base order is unrestricted in the definition of feasibility.",
+      "id": "unrestricted-feasibility",
+      "lean_fragment": "∃ (n : Nat) (arcs : List (Arc k)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A proposed finite computation enumerates orientations on the labeled ornament vertices and base orders up to $k(k+1)+1$.",
+      "id": "finite-enumeration",
+      "lean_fragment": "searchOrientations s (List.range (baseOrderBound k + 1)) (unorderedPairs k) []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that it returns the exact minimum for every feasible pair and reports nonexistence for every infeasible pair.",
+      "id": "full-minimum",
+      "lean_fragment": "∀ s k : Nat, 0 < s → 0 < k →\n    (minimumInternalArcs s k = none ↔ ¬ ∃ m, FeasibleArcCount s k m) ∧\n    (∀ m, minimumInternalArcs s k = some m ↔\n      FeasibleArcCount s k m ∧ ∀ a, FeasibleArcCount s k a → m ≤ a)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-69b21fe721344f1360f5269dd788f7c9a1bf93c6",
+  "reading": {
+    "en": {
+      "contribution": "The proposition states correctness of an explicit finite search that yields the attained minimum or identifies infeasibility. Integer-affine signs and equalities stabilize once the base order exceeds twice the sum of the high-label offsets.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher posed Question 1.11 in arXiv:2611.10196v1, citing the prior question of Aceska, Lort and Ripperger in arXiv:2606.16001v1 §4. TrureTuring gives a lower bound with restricted attainment for the unshifted model and a classification for the generalized model of Definition 4.1.",
+      "motivation": "Determine the minimum number of arcs the ornament itself needs at a prescribed order and number of occupied base sites under the unshifted weighted sum.",
+      "statement": "For each positive site count $s$ and ornament order $k$, determine the fewest internal arcs among all $s$-site ornaments on $k$ vertices, and identify the pairs for which no such ornament exists. A proposed finite computation enumerates orientations on the labeled ornament vertices and base orders up to $k(k+1)+1$. Prove that it returns the exact minimum for every feasible pair and reports nonexistence for every infeasible pair.",
+      "title": "Minimum internal arc count of an ornament (Aceska–Lort–Ripperger–Wilcher, Question 1.11)"
+    },
+    "zh": {
+      "contribution": "命题要求证明一个明确的有限搜索能给出实际达到的最小弧数，并识别不可行的参数。底图阶数超过饰图标签偏移总和的两倍后，相关整数仿射式的符号和等式保持稳定。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 和 Zach Wilcher 在 arXiv:2611.10196v1 问题 1.11 提出此题，引用了 Aceska、Lort 和 Ripperger 在 arXiv:2606.16001v1 第 4 节的提问。TrureTuring 给出了非移位模型的下界及受限参数下的达到结果，以及定义 4.1 广义附接模型的分类。",
+      "motivation": "在原文的非移位加权和下，固定饰图阶数和附接点数，求饰图自身所需的最少内部弧数。",
+      "statement": "对每个正整数附接点数 $s$ 与饰图阶数 $k$，求所有 $k$ 阶 $s$ 点饰图的最少内部弧数，并指出哪些参数下不存在这样的饰图。候选算法枚举饰图标号顶点上的所有定向图，以及不超过 $k(k+1)+1$ 的基图阶数。证明它对每组可行参数返回精确最小值，并判定所有不可行的参数。",
+      "title": "饰图的最少内部弧数（Aceska–Lort–Ripperger–Wilcher，问题 1.11）"
+    }
+  },
+  "repository": "lean4human/L4H-20261206-165902-3BA4-DDMOGMinimumInternalOrnamentArcs",
+  "review_scope": {
+    "boundary_cases": "Zero weight gives no occupied site. A positive magnitude equal to n is allowed. n=0 is infeasible for positive s. s>k is infeasible because each high vertex sees at most one base site. The search includes the cutoff itself.",
+    "correspondence": {
+      "conclusion": "A returned m is attained and is a lower bound on every feasible arc count. An infeasible pair yields `none`. Both characterizations are equivalences.",
+      "correspondence": "Transport by labels identifies the source ornaments with the permitted lists. Beyond k(k+1) the integer-affine signs, magnitude comparisons and balance equations stabilize. Exhausting the orientations and the inclusive finite order range therefore preserves the unrestricted answer.",
+      "definitions": "Section 1.1 and Definitions 1.1, 1.2, 1.4 and 1.5 supply simplicity, consecutive labels, incoming-minus-outgoing weight and the unshifted weighted join. The code records the forced cross arcs by the internal weights that determine them.",
+      "hypotheses": "Both s and k are positive. The base is finite and DDM with no size restriction, and the ornament is any simple orientation on the high interval. At any witness order the edgeless DDM base suffices.",
+      "reviewer": "site-review-Ui0o2Gwy3K5b4QPMSh_NRm6EZLC3xDFGFIRItSnZ7io",
+      "scope": "Ordinary weighted attachment in Definitions 1.4–1.5 and all positive s,k. Definition 4.1 and Proposition 4.2 instead allow arbitrary cross arcs. The scaled-site result cited concerns unshifted attachments with restricted attainment.",
+      "source_statement": "arXiv:2611.10196v1 Question 1.11 (#S1.Thmtheorem11): “Given positive integers s and k, what is the fewest number of arcs an s-node ornament with k vertices can have?” The preceding paragraph (#S1.SS2.p3) removes the cycle-copy restriction. The review anchors are literal phrases from the frozen manuscript, with the corresponding arXiv evidence in the audit."
+    },
+    "dependencies": "The frozen file imports Mathlib. The source correspondence uses the forced cross-arc balances and a finite search over affine-stable cases. The cited TrureTuring results furnish model and partial-result context.",
+    "domains": "The two finite intervals 1 through n and n+1 through n+k supply distinct positive labels. The endpoint pairs belong to `Fin k × Fin k`, weights and sums are integers and site and arc counts are natural numbers.",
+    "nonvacuity": "On the edgeless base of order 2 the high directed cycle 3→4→5→6→3 produces weights 2,−2,−2,2 and one site at label 2. The signed sums are both 9. For one high vertex there are no internal arcs and therefore no positive sites.",
+    "preparer": "site-publication-69b21fe721344f1360f5269dd788f7c9a1bf93c6",
+    "reviewer": "site-review-Ui0o2Gwy3K5b4QPMSh_NRm6EZLC3xDFGFIRItSnZ7io",
+    "source_sha256": "7f6ea0f7cc14d79195f5f4dfc4bb3f3d59a5b362011f1855b2c218e0ab7a876c",
+    "target_digest": "4375c55787e8ec53dfd4e12018ac61ee067b8d9a3edf523060c195291f25dc00"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "Question 1.11, Definitions 1.4–1.5 and reference [2]",
+    "path": "README.md",
+    "prior_credit": "The three-author arXiv:2606.16001v1 §4 is the cited antecedent. In arXiv:2611.10196v1 the unrestricted Question 1.11 uses Definitions 1.4–1.5. Proposition 4.2 concerns generalized attachments from Definition 4.1. The published scaled-site theorem gives a universal lower bound and attainment for positive multiples of three in its stated order range. Other fixed-site results are also partial in (s,k).",
+    "revision": "69b21fe721344f1360f5269dd788f7c9a1bf93c6",
+    "sha256": "7f6ea0f7cc14d79195f5f4dfc4bb3f3d59a5b362011f1855b2c218e0ab7a876c"
+  },
+  "source_digest": "7f6ea0f7cc14d79195f5f4dfc4bb3f3d59a5b362011f1855b2c218e0ab7a876c",
+  "sources": {
+    "README.md": {
+      "sha256": "7f6ea0f7cc14d79195f5f4dfc4bb3f3d59a5b362011f1855b2c218e0ab7a876c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev DDMOGMinimumInternalOrnamentArcs.Arc (k : Nat) := Fin k × Fin k\n\n/-- Vertex `v` has label `n + 1 + v.val` after the base labels `1, ..., n`. -/\ndef DDMOGMinimumInternalOrnamentArcs.label {k : Nat} (n : Nat) (v : Fin k) : Int :=\n  (n : Int) + (v.val : Int) + 1\n\ndef DDMOGMinimumInternalOrnamentArcs.weight {k : Nat} (n : Nat) (arcs : List (Arc k)) (v : Fin k) : Int :=\n  arcs.foldl (fun total (u, w) =>\n    total + (if w == v then label n u else 0) - (if u == v then label n w else 0)) 0\n\n/-- The paper's unshifted attachment, with the internal orientation already fixed.\nEach nonzero weight determines one cross arc to the base label of its magnitude.\nBalance compares the incoming and outgoing ornament label sums at that base label. -/\ndef DDMOGMinimumInternalOrnamentArcs.isAttachment {k : Nat} (s n : Nat) (arcs : List (Arc k)) : Bool :=\n  let vertices := (List.finRange k).map fun v => (label n v, weight n arcs v)\n  let magnitudes := (vertices.map fun (_, w) => w.natAbs).eraseDups.filter (· != 0)\n  let sumAt := fun w : Int =>\n    vertices.foldl (fun total (ℓ, v) => total + if v == w then ℓ else 0) (0 : Int)\n  magnitudes.length == s && magnitudes.all (fun i =>\n    i <= n && sumAt (i : Int) == sumAt (-(i : Int)))\n\n/-- The base order is unrestricted. Its internal arcs cancel from the balance\nconditions, and an edgeless base realizes any admissible attachment. -/\ndef DDMOGMinimumInternalOrnamentArcs.FeasibleArcCount (s k m : Nat) : Prop :=\n  ∃ (n : Nat) (arcs : List (Arc k)),\n    arcs.Nodup ∧\n    (∀ a ∈ arcs, a.1 ≠ a.2 ∧ (a.2, a.1) ∉ arcs) ∧\n    isAttachment s n arcs = true ∧ arcs.length = m\n\n/-- Twice the sum of the ornament label offsets, plus one. Beyond this bound\nthe affine weight comparisons and the balance equations stabilize. -/\ndef DDMOGMinimumInternalOrnamentArcs.baseOrderBound (k : Nat) : Nat := k * (k + 1) + 1\n\ndef DDMOGMinimumInternalOrnamentArcs.unorderedPairs (k : Nat) : List (Arc k) :=\n  (List.finRange k).flatMap fun u =>\n    ((List.finRange k).filter fun v => u < v).map fun v => (u, v)\n\ndef DDMOGMinimumInternalOrnamentArcs.searchOrientations {k : Nat} (s : Nat) (orders : List Nat) :\n    List (Arc k) → List (Arc k) → Option Nat\n  | [], arcs =>\n    if orders.any (fun n => isAttachment s n arcs) then some arcs.length else none\n  | (u, v) :: pairs, arcs =>\n    let candidates := [searchOrientations s orders pairs arcs,\n      searchOrientations s orders pairs ((u, v) :: arcs),\n      searchOrientations s orders pairs ((v, u) :: arcs)]\n    (candidates.filterMap id).min?\n\n/-- An explicit finite computation of the answer, with `none` for infeasible pairs. -/\ndef DDMOGMinimumInternalOrnamentArcs.minimumInternalArcs (s k : Nat) : Option Nat :=\n  searchOrientations s (List.range (baseOrderBound k + 1)) (unorderedPairs k) []\n\nopen DDMOGMinimumInternalOrnamentArcs in\ndef wishpool_target_prop : Prop :=\n  ∀ s k : Nat, 0 < s → 0 < k →\n    (minimumInternalArcs s k = none ↔ ¬ ∃ m, FeasibleArcCount s k m) ∧\n    (∀ m, minimumInternalArcs s k = some m ↔\n      FeasibleArcCount s k m ∧ ∀ a, FeasibleArcCount s k a → m ≤ a)\n",
+    "state": "preparing",
+    "target_digest": "4375c55787e8ec53dfd4e12018ac61ee067b8d9a3edf523060c195291f25dc00"
+  },
+  "target_id": "proposition"
+}
