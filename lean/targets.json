@@ -9,5 +9,36 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261206-165902-3BA4-DDMOGMinimumInternalOrnamentArcs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive site count $s$ and ornament order $k$, determine the fewest internal arcs among all $s$-site ornaments on $k$ vertices, and identify the pairs for which no such ornament exists. A proposed finite computation enumerates orientations on the labeled ornament vertices and base orders up to $k(k+1)+1$. Prove that it returns the exact minimum for every feasible pair and reports nonexistence for every infeasible pair.",
+          "title": "Minimum internal arc count of an ornament (Aceska–Lort–Ripperger–Wilcher, Question 1.11)",
+          "value": "A full answer gives the sharp internal arc count, or nonexistence, for every site count and ornament order under the original weighted sum. The finite procedure is tested against existence of an attachment with the returned arc count, the lower bound for every attachment, and emptiness of the feasible set."
+        },
+        "zh": {
+          "statement": "对每个正整数附接点数 $s$ 与饰图阶数 $k$，求所有 $k$ 阶 $s$ 点饰图的最少内部弧数，并指出哪些参数下不存在这样的饰图。候选算法枚举饰图标号顶点上的所有定向图，以及不超过 $k(k+1)+1$ 的基图阶数。证明它对每组可行参数返回精确最小值，并判定所有不可行的参数。",
+          "title": "饰图的最少内部弧数（Aceska–Lort–Ripperger–Wilcher，问题 1.11）",
+          "value": "完整答案应针对原论文的带权和，给出每组附接点数与饰图阶数的最少内部弧数，或说明该组参数无解。 有限算法的正确性同时涵盖返回值的可达性、对所有可行饰图的下界，以及无可行饰图时的判定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "Question 1.11, Definitions 1.4–1.5 and reference [2]",
+        "path": "README.md",
+        "prior_credit": "The three-author arXiv:2606.16001v1 §4 is the cited antecedent. In arXiv:2611.10196v1 the unrestricted Question 1.11 uses Definitions 1.4–1.5. Proposition 4.2 concerns generalized attachments from Definition 4.1. The published scaled-site theorem gives a universal lower bound and attainment for positive multiples of three in its stated order range. Other fixed-site results are also partial in (s,k).",
+        "revision": "69b21fe721344f1360f5269dd788f7c9a1bf93c6",
+        "sha256": "7f6ea0f7cc14d79195f5f4dfc4bb3f3d59a5b362011f1855b2c218e0ab7a876c"
+      },
+      "state": "preparing",
+      "target_digest": "4375c55787e8ec53dfd4e12018ac61ee067b8d9a3edf523060c195291f25dc00"
+    }
+  }
 }
